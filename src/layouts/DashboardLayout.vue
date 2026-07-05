@@ -8,14 +8,14 @@
           <div class="pb-20 lg:pb-0">
             <RouterView />
           </div>
-          <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white lg:hidden">
-            <div class="grid grid-cols-5">
+          <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 px-2 pb-2 pt-1 shadow-2xl shadow-slate-950/10 backdrop-blur lg:hidden">
+            <div class="grid grid-cols-5 gap-1">
               <RouterLink
                 v-for="item in mobileItems"
                 :key="item.to"
                 :to="item.to"
-                class="flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold text-slate-500"
-                active-class="text-ink"
+                class="flex h-14 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-bold text-slate-500 transition"
+                active-class="bg-emerald-50 text-palm"
               >
                 <IonIcon :icon="item.icon" class="h-5 w-5" />
                 <span>{{ item.label }}</span>

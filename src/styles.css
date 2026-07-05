@@ -13,7 +13,9 @@ body,
 }
 
 body {
-  background: #f8fafc;
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.08), transparent 32rem),
+    linear-gradient(180deg, #f8fafc 0%, #f3f7fb 100%);
   color: #14213d;
   font-family: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -39,15 +41,15 @@ a {
 
 @layer components {
   .page-shell {
-    @apply mx-auto w-full max-w-none px-5 py-5 sm:px-6 lg:px-7;
+    @apply mx-auto w-full max-w-none px-4 py-5 sm:px-6 lg:px-7;
   }
 
   .surface {
-    @apply rounded-lg border border-slate-200 bg-white shadow-sm;
+    @apply rounded-xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.03];
   }
 
   .label {
-    @apply mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500;
+    @apply mb-1.5 block text-xs font-black uppercase text-slate-500;
   }
 
   .section-title {
@@ -56,5 +58,13 @@ a {
 
   .section-subtitle {
     @apply mt-1 text-sm text-slate-600;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-900 outline-none transition placeholder:font-medium placeholder:text-slate-400 hover:border-slate-300 focus:border-palm focus:ring-4 focus:ring-emerald-100;
+  }
+
+  .toolbar-panel {
+    @apply rounded-2xl border border-slate-200/80 bg-white/90 shadow-sm shadow-slate-900/[0.03] backdrop-blur;
   }
 }

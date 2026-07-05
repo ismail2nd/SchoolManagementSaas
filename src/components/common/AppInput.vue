@@ -7,7 +7,7 @@
       :autocomplete="autocomplete"
       :placeholder="placeholder"
       :required="required"
-      class="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-palm focus:ring-4 focus:ring-emerald-100"
+      class="field"
     >
   </label>
 </template>

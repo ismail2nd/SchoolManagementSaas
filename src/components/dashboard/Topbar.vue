@@ -1,13 +1,13 @@
 <template>
-  <header class="sticky top-0 z-20 border-b border-slate-200 bg-white">
-    <div class="flex min-h-14 items-center gap-3 px-4 lg:px-5">
-      <div class="relative flex min-w-0 shrink-0 items-center gap-3 border-r border-slate-200 pr-4">
+  <header class="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+    <div class="flex min-h-16 items-center gap-3 px-4 lg:px-6">
+      <div class="relative flex min-w-0 shrink-0 items-center gap-3 border-r border-slate-200/80 pr-4">
         <button
-          class="flex min-w-0 items-center gap-3 rounded-lg p-1.5 text-left hover:bg-slate-50"
+          class="flex min-w-0 items-center gap-3 rounded-xl p-1.5 text-left transition hover:bg-slate-50"
           type="button"
           @click="toggleSchoolMenu"
         >
-          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink text-sm font-black text-white">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0b1729] to-[#1f3b5f] text-sm font-black text-white shadow-sm">
             C
           </div>
           <div class="min-w-0">
@@ -21,7 +21,7 @@
 
         <div
           v-if="schoolMenuOpen"
-          class="absolute left-0 top-14 z-40 w-72 rounded-md border border-slate-200 bg-white p-3 shadow-xl"
+          class="absolute left-0 top-14 z-40 w-80 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10"
         >
           <p class="text-xs font-black uppercase tracking-wide text-slate-400">Current school</p>
           <p class="mt-1 text-sm font-black text-ink">Crescent Heights Academy</p>
@@ -31,7 +31,7 @@
             <p>Tenant ID: demo-school</p>
           </div>
           <button
-            class="mt-3 w-full rounded-md bg-slate-50 px-3 py-2 text-left text-sm font-bold text-ink hover:bg-slate-100"
+            class="mt-4 w-full rounded-xl bg-slate-50 px-3 py-2.5 text-left text-sm font-bold text-ink transition hover:bg-slate-100"
             type="button"
             @click="goToSettings"
           >
@@ -40,7 +40,7 @@
         </div>
       </div>
 
-      <label class="hidden min-w-0 max-w-xl flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 md:flex">
+      <label class="hidden min-w-0 max-w-xl flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2.5 shadow-inner shadow-white md:flex">
         <IonIcon :icon="searchOutline" class="h-4 w-4 text-slate-500" />
         <input
           ref="searchInput"
@@ -49,7 +49,7 @@
           placeholder="Search students, invoices, staff..."
         >
         <button
-          class="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-xs font-bold text-slate-400 hover:text-ink"
+          class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-bold text-slate-400 shadow-sm hover:text-ink"
           type="button"
           @click="focusSearch"
         >
@@ -60,7 +60,7 @@
       <div class="ml-auto flex shrink-0 items-center gap-3">
         <div class="relative hidden md:block">
           <button
-            class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-ink"
+            class="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-ink shadow-sm transition hover:bg-slate-50"
             type="button"
             @click="toggleRoleMenu"
           >
@@ -71,14 +71,14 @@
 
           <div
             v-if="roleMenuOpen"
-            class="absolute right-0 top-11 z-40 w-64 rounded-md border border-slate-200 bg-white p-2 shadow-xl"
+            class="absolute right-0 top-12 z-40 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-900/10"
           >
             <template v-if="bypassAuth">
               <p class="px-3 py-2 text-xs font-black text-slate-400">Preview role (demo)</p>
               <button
                 v-for="role in roleOptions"
                 :key="role.value"
-                class="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 type="button"
                 @click="selectPreviewRole(role.value)"
               >
@@ -95,7 +95,7 @@
               </div>
               <div class="my-2 border-t border-slate-100" />
               <button
-                class="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 type="button"
                 @click="handleLogoutClick"
               >
@@ -108,7 +108,7 @@
 
         <div class="relative">
           <button
-            class="relative flex h-9 w-9 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100"
+            class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50"
             type="button"
             @click="toggleNotifications"
           >
@@ -120,7 +120,7 @@
 
           <div
             v-if="notificationsOpen"
-            class="absolute right-0 top-11 z-40 w-80 rounded-md border border-slate-200 bg-white p-3 shadow-xl"
+            class="absolute right-0 top-12 z-40 w-80 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl shadow-slate-900/10"
           >
             <div class="flex items-center justify-between">
               <p class="text-sm font-black text-ink">Notifications</p>
@@ -130,7 +130,7 @@
               <button
                 v-for="item in notificationItems"
                 :key="item.title"
-                class="w-full rounded-md border border-slate-100 p-3 text-left hover:bg-slate-50"
+                class="w-full rounded-xl border border-slate-100 p-3 text-left transition hover:bg-slate-50"
                 type="button"
                 @click="goToNotifications"
               >
@@ -142,8 +142,8 @@
         </div>
 
         <div class="relative hidden sm:block">
-          <button class="flex items-center gap-2 rounded-lg p-1.5 hover:bg-slate-50" type="button" @click="toggleProfileMenu">
-            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-palm text-xs font-black uppercase text-white">
+          <button class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-slate-50" type="button" @click="toggleProfileMenu">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-palm to-emerald-600 text-xs font-black uppercase text-white shadow-sm">
               {{ initials }}
             </div>
             <div class="max-w-36 text-left">
@@ -155,18 +155,18 @@
 
           <div
             v-if="profileMenuOpen"
-            class="absolute right-0 top-12 z-40 w-64 rounded-md border border-slate-200 bg-white p-2 shadow-xl"
+            class="absolute right-0 top-12 z-40 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-900/10"
           >
             <div class="px-3 py-2">
               <p class="text-sm font-black text-ink">{{ session?.fullName || 'User' }}</p>
               <p class="mt-1 break-all text-xs font-semibold text-slate-500">{{ session?.email }}</p>
             </div>
             <div class="my-2 border-t border-slate-100" />
-            <button class="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50" type="button" @click="goToSettings">
+            <button class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50" type="button" @click="goToSettings">
               <IonIcon :icon="settingsOutline" class="h-4 w-4 text-slate-500" />
               Settings
             </button>
-            <button class="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50" type="button" @click="handleLogoutClick">
+            <button class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50" type="button" @click="handleLogoutClick">
               <IonIcon :icon="logOutOutline" class="h-4 w-4 text-slate-500" />
               Sign out
             </button>
