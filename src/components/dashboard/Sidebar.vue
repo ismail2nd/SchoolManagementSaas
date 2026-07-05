@@ -1,40 +1,54 @@
 <template>
-  <aside class="hidden w-64 shrink-0 border-r border-white/10 bg-ink text-white lg:block">
-    <div class="flex h-full flex-col">
-      <div class="border-b border-white/10 px-5 py-4">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-palm text-sm font-black text-white ring-1 ring-white/15">
+  <aside class="hidden w-[17.5rem] shrink-0 bg-[#071527] p-3 text-white lg:block">
+    <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b1729] shadow-2xl shadow-slate-950/20">
+      <div class="border-b border-white/10 px-4 py-4">
+        <div class="flex items-center gap-3 rounded-xl bg-white/[0.04] p-2 ring-1 ring-white/10">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#22c55e] to-[#0f766e] text-sm font-black text-white shadow-lg shadow-emerald-950/30 ring-1 ring-white/20">
             {{ schoolConfig.initials }}
           </div>
-          <div>
+          <div class="min-w-0">
             <h1 class="text-base font-black tracking-tight text-white">{{ schoolConfig.shortName }}</h1>
-            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">School portal</p>
+            <p class="truncate text-xs font-semibold text-slate-400">Multi-school operating system</p>
           </div>
         </div>
       </div>
 
-      <nav class="flex-1 space-y-7 overflow-y-auto px-3 py-5">
+      <nav class="flex-1 space-y-5 overflow-y-auto px-3 py-4">
         <section v-for="group in groups" :key="group.label">
-          <p class="px-3 text-[11px] font-black uppercase tracking-wide text-slate-500">{{ group.label }}</p>
+          <p class="px-3 text-[11px] font-black uppercase text-slate-500">{{ group.label }}</p>
           <div class="mt-2 space-y-1">
             <RouterLink
               v-for="item in group.items"
               :key="item.to"
               :to="item.to"
-              class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-bold text-slate-300 transition hover:bg-white/10 hover:text-white"
-              active-class="!bg-[#1f2d46] !text-white"
+              class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-300 transition hover:bg-white/[0.07] hover:text-white"
+              active-class="router-link-active !bg-white !text-[#071527] shadow-lg shadow-slate-950/20"
             >
-              <IonIcon :icon="item.icon" class="h-4.5 w-4.5 text-slate-400" />
-              <span>{{ item.label }}</span>
+              <span class="absolute inset-y-2 left-0 hidden w-1 rounded-r-full bg-[#22c55e] group-[.router-link-active]:block" />
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.06] text-slate-400 ring-1 ring-white/10 group-hover:text-white group-[.router-link-active]:bg-[#e9fdf4] group-[.router-link-active]:text-[#0f766e] group-[.router-link-active]:ring-emerald-100">
+                <IonIcon :icon="item.icon" class="h-4.5 w-4.5" />
+              </span>
+              <span class="truncate">{{ item.label }}</span>
             </RouterLink>
           </div>
         </section>
       </nav>
 
-      <div class="border-t border-white/10 p-4">
-        <div class="rounded-lg bg-white/5 p-3">
-          <p class="text-xs font-black text-white">Term 1 - 2025/26</p>
-          <p class="mt-1 text-xs font-semibold text-slate-400">14 weeks in progress</p>
+      <div class="border-t border-white/10 p-3">
+        <div class="rounded-xl bg-gradient-to-br from-white/[0.08] to-white/[0.03] p-4 ring-1 ring-white/10">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-black text-white">Term 1 - 2025/26</p>
+              <p class="mt-1 text-xs font-semibold text-slate-400">Week 6 of 14</p>
+            </div>
+            <span class="rounded-full bg-emerald-400/15 px-2 py-1 text-[10px] font-black text-emerald-200">LIVE</span>
+          </div>
+          <div class="mt-3 h-2 rounded-full bg-white/10">
+            <div class="h-full w-[43%] rounded-full bg-gradient-to-r from-[#22c55e] to-[#fbbf24]" />
+          </div>
+          <p class="mt-3 text-xs font-semibold leading-5 text-slate-300">
+            Attendance, billing, and results are ready for today.
+          </p>
         </div>
       </div>
     </div>
@@ -52,6 +66,7 @@ import {
   calendarOutline,
   documentTextOutline,
   gridOutline,
+  idCardOutline,
   peopleOutline,
   personOutline,
   ribbonOutline,
@@ -160,7 +175,8 @@ const groups = computed<NavGroup[]>(() => {
       items: [
         { label: 'Students', to: '/admin/students', icon: schoolOutline },
         { label: 'Teachers', to: '/admin/teachers', icon: personOutline },
-        { label: 'Parents', to: '/admin/parents', icon: peopleOutline }
+        { label: 'Parents', to: '/admin/parents', icon: peopleOutline },
+        { label: 'ID Cards', to: '/admin/id-cards', icon: idCardOutline }
       ]
     },
     {

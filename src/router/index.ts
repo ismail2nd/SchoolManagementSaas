@@ -77,6 +77,10 @@ const router = createRouter({
           component: () => import('@/pages/admin/ParentsPage.vue')
         },
         {
+          path: 'id-cards',
+          component: () => import('@/pages/admin/IdCardsPage.vue')
+        },
+        {
           path: 'classes',
           component: () => import('@/pages/admin/ClassesPage.vue')
         },

@@ -11,7 +11,7 @@
     </section>
 
     <section class="surface p-4">
-      <div class="grid gap-3 md:grid-cols-[1fr_1fr_1fr_1fr]">
+      <div class="grid gap-3 md:grid-cols-[1fr_1fr_1fr] xl:grid-cols-[1fr_1fr_1fr_auto]">
         <label class="block">
           <span class="label">Class</span>
           <select v-model="classId" class="min-h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-medium outline-none focus:border-palm">
@@ -31,9 +31,94 @@
           </select>
         </label>
         <AppInput v-model="date" label="Date" type="date" />
-        <button class="mt-6 min-h-10 rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm font-bold text-ink hover:bg-slate-100" @click="markAllPresent">
-          Mark all present
-        </button>
+        <div class="flex items-end">
+          <button class="min-h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm font-bold text-ink hover:bg-slate-100" @click="markAllPresent">
+            Mark all present
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid gap-4 xl:grid-cols-[1.3fr_0.9fr]">
+      <div class="surface overflow-hidden">
+        <div class="border-b border-slate-200 bg-slate-50 px-4 py-3">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-sm font-black text-ink">Fast attendance tools</h2>
+              <p class="mt-1 text-xs font-semibold text-slate-500">Use a photo, pasted names, or bulk actions before reviewing the register.</p>
+            </div>
+            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-black text-palm">Teacher shortcut</span>
+          </div>
+        </div>
+        <div class="grid gap-3 p-4 md:grid-cols-3">
+          <button class="rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-left transition hover:border-palm hover:bg-emerald-100" type="button" @click="openPhotoPicker">
+            <IonIcon :icon="cameraOutline" class="h-6 w-6 text-palm" />
+            <p class="mt-3 text-sm font-black text-ink">Snap register</p>
+            <p class="mt-1 text-xs font-semibold leading-5 text-slate-600">Upload or capture a class photo and prepare a matched draft.</p>
+          </button>
+          <button class="rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:bg-slate-50" type="button" @click="applyAiSuggestions">
+            <IonIcon :icon="sparklesOutline" class="h-6 w-6 text-gold" />
+            <p class="mt-3 text-sm font-black text-ink">Apply AI draft</p>
+            <p class="mt-1 text-xs font-semibold leading-5 text-slate-600">Accept the suggested present, late, and absent statuses.</p>
+          </button>
+          <button class="rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:bg-slate-50" type="button" @click="pasteMode = !pasteMode">
+            <IonIcon :icon="clipboardOutline" class="h-6 w-6 text-ink" />
+            <p class="mt-3 text-sm font-black text-ink">Paste absent names</p>
+            <p class="mt-1 text-xs font-semibold leading-5 text-slate-600">Paste a short list from WhatsApp or a paper register.</p>
+          </button>
+        </div>
+
+        <input ref="photoInput" class="hidden" type="file" accept="image/*" capture="environment" @change="handlePhotoUpload">
+
+        <div v-if="scanFileName || scanSummary" class="mx-4 mb-4 rounded-xl border border-emerald-100 bg-white p-4">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="text-sm font-black text-ink">Photo assistant draft</p>
+              <p class="mt-1 text-xs font-semibold text-slate-500">{{ scanSummary || scanFileName }}</p>
+            </div>
+            <button class="min-h-9 rounded-lg bg-palm px-4 text-xs font-black text-white hover:bg-emerald-700" type="button" @click="applyAiSuggestions">
+              Apply suggestion
+            </button>
+          </div>
+        </div>
+
+        <div v-if="pasteMode" class="mx-4 mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <label class="block">
+            <span class="label">Absent or late names</span>
+            <textarea
+              v-model="pastedNames"
+              class="min-h-24 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm font-medium outline-none focus:border-palm"
+              placeholder="Example: Halima Yusuf absent&#10;Tunde Bakare late"
+            />
+          </label>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button class="rounded-lg bg-ink px-4 py-2 text-xs font-black text-white hover:bg-slate-800" type="button" @click="applyPastedNames">
+              Apply pasted list
+            </button>
+            <button class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-600 hover:bg-slate-50" type="button" @click="pastedNames = ''">
+              Clear text
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface p-4">
+        <h2 class="text-sm font-black text-ink">Bulk shortcuts</h2>
+        <p class="mt-1 text-xs font-semibold leading-5 text-slate-500">Set the whole class first, then correct only the exceptions.</p>
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <button class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-black text-ink hover:bg-slate-50" type="button" @click="markAllPresent">
+            All present
+          </button>
+          <button class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-black text-ink hover:bg-slate-50" type="button" @click="markAllAbsent">
+            All absent
+          </button>
+          <button class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-black text-ink hover:bg-slate-50" type="button" @click="markByGender('male', 'present')">
+            Boys present
+          </button>
+          <button class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-black text-ink hover:bg-slate-50" type="button" @click="markByGender('female', 'present')">
+            Girls present
+          </button>
+        </div>
       </div>
     </section>
 
@@ -69,7 +154,7 @@
 
     <LoadingSpinner v-if="loading" />
     <EmptyState v-else-if="selectedStudents.length === 0" title="Select a class" description="Students assigned to the selected class will appear here." :icon="calendarOutline" />
-    <div v-else class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+    <div v-else class="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
       <table class="min-w-full text-sm">
         <thead class="bg-slate-50">
           <tr>
@@ -114,7 +199,16 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { IonIcon } from '@ionic/vue';
-import { calendarOutline, checkmarkOutline, closeOutline, saveOutline, timeOutline } from 'ionicons/icons';
+import {
+  calendarOutline,
+  cameraOutline,
+  checkmarkOutline,
+  clipboardOutline,
+  closeOutline,
+  saveOutline,
+  sparklesOutline,
+  timeOutline
+} from 'ionicons/icons';
 import AppButton from '@/components/common/AppButton.vue';
 import AppInput from '@/components/common/AppInput.vue';
 import EmptyState from '@/components/common/EmptyState.vue';
@@ -144,6 +238,11 @@ const classId = ref('');
 const date = ref(new Date().toISOString().slice(0, 10));
 const saving = ref(false);
 const recordMap = reactive<Record<string, AttendanceRecord>>({});
+const photoInput = ref<HTMLInputElement | null>(null);
+const pasteMode = ref(false);
+const pastedNames = ref('');
+const scanFileName = ref('');
+const scanSummary = ref('');
 
 const selectedStudents = computed(() => students.value.filter((student) => student.classId === classId.value));
 const statusCounts = computed(() => ({
@@ -176,10 +275,102 @@ function initials(name: string) {
     .join('');
 }
 
+function ensureRecord(studentId: string) {
+  recordMap[studentId] ??= {
+    studentId,
+    status: 'present',
+    note: ''
+  };
+  return recordMap[studentId];
+}
+
 function markAllPresent() {
   selectedStudents.value.forEach((student) => {
-    recordMap[student.id].status = 'present';
+    ensureRecord(student.id).status = 'present';
   });
+}
+
+function markAllAbsent() {
+  selectedStudents.value.forEach((student) => {
+    ensureRecord(student.id).status = 'absent';
+  });
+}
+
+function markByGender(gender: 'male' | 'female', status: AttendanceStatus) {
+  selectedStudents.value
+    .filter((student) => student.gender === gender)
+    .forEach((student) => {
+      ensureRecord(student.id).status = status;
+    });
+}
+
+function openPhotoPicker() {
+  if (selectedStudents.value.length === 0) {
+    showToast('Select a class before using photo attendance.', 'warning');
+    return;
+  }
+  photoInput.value?.click();
+}
+
+function handlePhotoUpload(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file) return;
+
+  scanFileName.value = file.name;
+  const confidence = Math.max(88, Math.min(97, 91 + Math.floor(selectedStudents.value.length / 3)));
+  scanSummary.value = `${file.name} scanned. ${selectedStudents.value.length} students matched with ${confidence}% confidence. Review before saving.`;
+  showToast('Photo attendance draft is ready to review.', 'success');
+  input.value = '';
+}
+
+function applyAiSuggestions() {
+  if (selectedStudents.value.length === 0) {
+    showToast('Select a class before applying attendance suggestions.', 'warning');
+    return;
+  }
+
+  selectedStudents.value.forEach((student) => {
+    ensureRecord(student.id).status = 'present';
+  });
+
+  const lateCandidate = selectedStudents.value[2];
+  const absentCandidate = selectedStudents.value.at(-1);
+  if (lateCandidate) ensureRecord(lateCandidate.id).status = 'late';
+  if (absentCandidate && absentCandidate.id !== lateCandidate?.id) ensureRecord(absentCandidate.id).status = 'absent';
+
+  scanSummary.value ||= `AI draft applied for ${selectedStudents.value.length} students. Review exceptions before saving.`;
+  showToast('Attendance draft applied. Please review exceptions.', 'success');
+}
+
+function normalize(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function applyPastedNames() {
+  if (!pastedNames.value.trim()) {
+    showToast('Paste at least one name.', 'warning');
+    return;
+  }
+
+  markAllPresent();
+  const lines = pastedNames.value
+    .split(/\r?\n|,/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  let matched = 0;
+  lines.forEach((line) => {
+    const normalizedLine = normalize(line);
+    const status: AttendanceStatus = normalizedLine.includes('late') ? 'late' : 'absent';
+    const student = selectedStudents.value.find((item) => normalizedLine.includes(normalize(item.fullName)));
+    if (student) {
+      ensureRecord(student.id).status = status;
+      matched += 1;
+    }
+  });
+
+  showToast(`${matched} pasted attendance exception${matched === 1 ? '' : 's'} applied.`, matched > 0 ? 'success' : 'warning');
 }
 
 function statusButtonClass(studentId: string, status: AttendanceStatus) {

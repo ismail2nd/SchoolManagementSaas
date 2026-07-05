@@ -1,12 +1,14 @@
 <template>
   <AuthLayout>
-    <section class="rounded-2xl border border-white/80 bg-white/92 px-7 py-8 shadow-2xl shadow-blue-950/10 backdrop-blur sm:px-9">
-      <div class="text-center">
-        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#5d7df2] text-2xl font-black text-white shadow-lg shadow-blue-600/25">
-          {{ schoolConfig.initials }}
-        </div>
-        <p class="mt-6 text-lg font-black text-ink">Hello! Welcome back</p>
-        <p class="mt-1 text-sm font-medium text-slate-500">Sign in to continue to your school console</p>
+    <section>
+      <div>
+        <p class="text-3xl font-black leading-tight text-ink">Get Started</p>
+        <p class="mt-2 text-xs font-semibold text-slate-400">
+          New school?
+          <RouterLink class="font-black text-[#159574] hover:text-[#0f735b]" to="/auth/register-school">
+            Register
+          </RouterLink>
+        </p>
       </div>
 
       <div v-if="!hasFirebaseConfig" class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-amber-800">
@@ -17,16 +19,15 @@
         You are connected to the cloud Firebase project. For local testing, stop this server and run `npm run dev` with `npm run backend:local`.
       </div>
 
-      <form class="mt-7 space-y-4" @submit.prevent="handleLogin">
+      <form class="mt-9 space-y-5" @submit.prevent="handleLogin">
         <label class="block">
-          <span class="mb-1.5 block text-xs font-bold text-slate-600">Email</span>
-          <span class="flex min-h-11 items-center gap-3 border border-slate-200 bg-white px-3.5 shadow-sm transition focus-within:border-[#5d7df2] focus-within:ring-4 focus-within:ring-blue-100">
-            <IonIcon :icon="mailOutline" class="h-4 w-4 shrink-0 text-[#5d7df2]" />
+          <span class="block text-[11px] font-semibold text-slate-400">Email</span>
+          <span class="flex min-h-10 items-end gap-3 border-b border-emerald-200 bg-white transition focus-within:border-[#159574]">
             <input
               v-model="email"
-              class="min-w-0 flex-1 bg-transparent text-sm font-semibold text-ink outline-none placeholder:font-medium placeholder:text-slate-300"
+              class="min-w-0 flex-1 bg-transparent py-2 text-sm font-semibold text-ink outline-none placeholder:font-medium placeholder:text-slate-300"
               autocomplete="email"
-              placeholder="Enter your email address"
+              placeholder="admin@crescentheights.sch.ng"
               required
               type="email"
             >
@@ -34,18 +35,17 @@
         </label>
 
         <label class="block">
-          <span class="mb-1.5 block text-xs font-bold text-slate-600">Password</span>
-          <span class="flex min-h-11 items-center gap-3 border border-slate-200 bg-white px-3.5 shadow-sm transition focus-within:border-[#5d7df2] focus-within:ring-4 focus-within:ring-blue-100">
-            <IonIcon :icon="lockClosedOutline" class="h-4 w-4 shrink-0 text-[#5d7df2]" />
+          <span class="block text-[11px] font-semibold text-slate-400">Password</span>
+          <span class="flex min-h-10 items-end gap-3 border-b border-emerald-200 bg-white transition focus-within:border-[#159574]">
             <input
               v-model="password"
-              class="min-w-0 flex-1 bg-transparent text-sm font-semibold text-ink outline-none placeholder:font-medium placeholder:text-slate-300"
+              class="min-w-0 flex-1 bg-transparent py-2 text-sm font-semibold text-ink outline-none placeholder:font-medium placeholder:text-slate-300"
               autocomplete="current-password"
-              placeholder="Enter your password"
+              placeholder="Enter password"
               required
               :type="showPassword ? 'text' : 'password'"
             >
-            <button class="p-1 text-slate-400 hover:text-ink" type="button" @click="showPassword = !showPassword">
+            <button class="mb-2 p-1 text-slate-400 hover:text-ink" type="button" @click="showPassword = !showPassword">
               <IonIcon :icon="showPassword ? eyeOffOutline : eyeOutline" class="h-4 w-4" />
             </button>
           </span>
@@ -53,35 +53,35 @@
 
         <div class="flex items-center justify-between gap-3 text-xs">
           <label class="inline-flex items-center gap-2 font-semibold text-slate-500">
-            <input v-model="rememberDevice" class="h-3.5 w-3.5 border-slate-300 text-[#5d7df2] focus:ring-[#5d7df2]" type="checkbox">
+            <input v-model="rememberDevice" class="h-3.5 w-3.5 rounded border-emerald-200 text-[#20ae8e] focus:ring-[#20ae8e]" type="checkbox">
             Remember me
           </label>
-          <RouterLink class="font-bold text-[#5d7df2] hover:text-blue-700" to="/auth/forgot-password">
+          <RouterLink class="font-bold text-[#159574] hover:text-[#0f735b]" to="/auth/forgot-password">
             Reset password?
           </RouterLink>
         </div>
 
         <button
-          class="flex min-h-11 w-full items-center justify-center bg-[#5d7df2] px-4 text-sm font-black text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
+          class="mx-auto flex min-h-11 w-full max-w-[17rem] items-center justify-center rounded-md bg-[#20ae8e] px-4 text-sm font-black text-white shadow-lg shadow-emerald-900/15 transition hover:bg-[#179575] disabled:cursor-not-allowed disabled:opacity-70"
           :disabled="loading"
           type="submit"
         >
           <IonSpinner v-if="loading" name="crescent" class="h-4 w-4" />
-          <span v-else>Login</span>
+          <span v-else>Sign In</span>
         </button>
       </form>
 
-      <div class="my-5 flex items-center gap-3">
+      <div class="my-6 flex items-center gap-3">
         <span class="h-px flex-1 bg-slate-200" />
-        <span class="text-xs font-semibold text-slate-400">or</span>
+        <span class="text-[11px] font-semibold text-slate-400">Or continue with demo</span>
         <span class="h-px flex-1 bg-slate-200" />
       </div>
 
-      <div class="grid grid-cols-3 gap-3">
+      <div class="flex justify-center gap-4">
         <button
           v-for="account in primaryDemoAccounts"
           :key="account.email"
-          class="flex min-h-11 items-center justify-center border border-slate-200 bg-white text-sm font-black text-slate-700 shadow-sm hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-slate-100 bg-white text-xs font-black text-slate-700 shadow-lg shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-200 hover:text-[#159574]"
           :title="account.label"
           type="button"
           @click="useDemoAccount(account.email)"
@@ -90,13 +90,13 @@
         </button>
       </div>
 
-      <details class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+      <details class="mt-5 rounded-lg border border-emerald-100 bg-emerald-50/45 p-3">
         <summary class="cursor-pointer text-xs font-black text-slate-600">More local test accounts</summary>
         <div class="mt-3 grid gap-2">
           <button
             v-for="account in secondaryDemoAccounts"
             :key="account.email"
-            class="rounded-md bg-white px-3 py-2 text-left text-xs font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+            class="rounded-md bg-white px-3 py-2 text-left text-xs font-bold text-slate-600 shadow-sm hover:bg-emerald-50 hover:text-[#159574]"
             type="button"
             @click="useDemoAccount(account.email)"
           >
@@ -106,14 +106,7 @@
         </div>
       </details>
 
-      <div class="mt-6 text-center text-xs font-semibold text-slate-500">
-        Don't have a school account?
-        <RouterLink class="font-black text-[#5d7df2] hover:text-blue-700" to="/auth/register-school">
-          Create one
-        </RouterLink>
-      </div>
-
-      <RouterLink class="mt-3 block text-center text-xs font-semibold text-slate-400 hover:text-ink" to="/">
+      <RouterLink class="mt-6 block text-center text-xs font-semibold text-slate-400 hover:text-ink" to="/">
         Back to website
       </RouterLink>
     </section>
@@ -126,9 +119,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { IonIcon, IonSpinner } from '@ionic/vue';
 import {
   eyeOffOutline,
-  eyeOutline,
-  lockClosedOutline,
-  mailOutline
+  eyeOutline
 } from 'ionicons/icons';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { hasFirebaseConfig, useFirebaseEmulators } from '@/firebase/app';
@@ -137,7 +128,6 @@ import { refreshAuthSession } from '@/composables/useAuth';
 import { showToast } from '@/composables/useToast';
 import type { UserRole } from '@/types/auth';
 import { getErrorMessage } from '@/utils/errors';
-import { schoolConfig } from '@/config/school';
 
 const router = useRouter();
 const route = useRoute();
