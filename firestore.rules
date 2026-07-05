@@ -1,0 +1,97 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function currentUser() {
+      return get(/databases/$(database)/documents/globalUsers/$(request.auth.uid)).data;
+    }
+
+    function isSuperAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/globalUsers/$(request.auth.uid)) &&
+        currentUser().role == 'super_admin' &&
+        currentUser().status == 'active';
+    }
+
+    function belongsToSchool(schoolId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/globalUsers/$(request.auth.uid)) &&
+        currentUser().schoolId == schoolId &&
+        currentUser().status == 'active';
+    }
+
+    function schoolIsActive(schoolId) {
+      return get(/databases/$(database)/documents/schools/$(schoolId)).data.status == 'active';
+    }
+
+    match /globalUsers/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isSuperAdmin());
+
+      allow create: if signedIn() &&
+        request.auth.uid == userId &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.role == 'school_admin' &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.schoolId is string;
+
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /schools/{schoolId} {
+      allow read: if isSuperAdmin() || belongsToSchool(schoolId);
+
+      allow create: if signedIn() &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.subscriptionStatus == 'trial';
+
+      allow update: if isSuperAdmin() ||
+        (belongsToSchool(schoolId) &&
+          schoolIsActive(schoolId) &&
+          !('status' in request.resource.data.diff(resource.data).changedKeys()));
+
+      allow delete: if false;
+
+      match /users/{userId} {
+        allow read: if isSuperAdmin() || belongsToSchool(schoolId);
+
+        allow create: if signedIn() &&
+          request.auth.uid == userId &&
+          request.resource.data.uid == request.auth.uid &&
+          request.resource.data.role == 'school_admin' &&
+          request.resource.data.status == 'pending';
+
+        allow update: if isSuperAdmin() ||
+          (belongsToSchool(schoolId) &&
+            schoolIsActive(schoolId) &&
+            request.auth.uid == userId);
+
+        allow delete: if isSuperAdmin();
+      }
+
+      match /{document=**} {
+        allow read, write: if isSuperAdmin() || (belongsToSchool(schoolId) && schoolIsActive(schoolId));
+      }
+    }
+
+    match /schoolInvites/{inviteId} {
+      allow read, write: if isSuperAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isSuperAdmin() ||
+        (signedIn() &&
+          resource.data.schoolId is string &&
+          belongsToSchool(resource.data.schoolId));
+
+      allow create: if signedIn() &&
+        request.resource.data.actorId == request.auth.uid;
+
+      allow update, delete: if false;
+    }
+  }
+}

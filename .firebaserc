@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "school-management-f12e8",
+    "emulator": "demo-schoolmanagement"
+  }
+}

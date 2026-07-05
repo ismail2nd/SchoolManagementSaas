@@ -1,0 +1,45 @@
+{
+  "name": "schoolmanagement",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --mode emulator",
+    "dev:local": "vite --host 0.0.0.0 --mode emulator",
+    "dev:cloud": "vite --host 0.0.0.0",
+    "backend:check": "node scripts/check-local-backend.mjs",
+    "backend:local": "node scripts/start-local-backend.mjs",
+    "seed:local": "node scripts/seed-local-backend.mjs",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ionic/vue": "^8.7.5",
+    "@ionic/vue-router": "^8.7.5",
+    "firebase": "^12.15.0",
+    "ionicons": "^7.4.0",
+    "jspdf": "^4.2.1",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.31.0",
+    "eslint-plugin-vue": "^10.3.0",
+    "firebase-admin": "^13.6.0",
+    "firebase-tools": "^14.23.0",
+    "jsdom": "^26.1.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.62.1",
+    "vite": "^7.0.5",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.0.3"
+  }
+}
