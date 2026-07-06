@@ -6,8 +6,31 @@ service firebase.storage {
       return request.auth != null;
     }
 
+    function userProfile() {
+      return firestore.get(/databases/(default)/documents/globalUsers/$(request.auth.uid)).data;
+    }
+
+    function hasProfile() {
+      return signedIn() &&
+        firestore.exists(/databases/(default)/documents/globalUsers/$(request.auth.uid));
+    }
+
+    function isSuperAdmin() {
+      return hasProfile() &&
+        userProfile().role == 'super_admin' &&
+        userProfile().status == 'active';
+    }
+
+    function belongsToSchool(schoolId) {
+      return hasProfile() &&
+        userProfile().schoolId == schoolId &&
+        userProfile().status == 'active';
+    }
+
     match /schools/{schoolId}/{allPaths=**} {
-      allow read, write: if signedIn();
+      allow read: if isSuperAdmin() || belongsToSchool(schoolId);
+      allow write: if (isSuperAdmin() || belongsToSchool(schoolId)) &&
+        request.resource.size < 5 * 1024 * 1024;
     }
   }
 }

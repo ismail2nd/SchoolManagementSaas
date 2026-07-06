@@ -52,11 +52,11 @@ npm run dev
 
 Then open `http://localhost:5173`.
 
-Seeded accounts all use `password123`:
+Seeded local emulator accounts all use `password123`:
 
 ```txt
 super@school.test
-admin@school.test
+admin@crescentheights.sch.ng
 teacher@school.test
 accountant@school.test
 parent@school.test
@@ -93,23 +93,57 @@ npm run dev:cloud
 
 ## Super Admin Bootstrap
 
-Create a Firebase Auth user manually in the Firebase console, then create this Firestore document:
+For the real Firebase project, the app cannot create Super Admin accounts from the browser. Use Firebase Admin credentials locally, then run the bootstrap script.
 
-```txt
-globalUsers/{authUid}
+Set credentials using one of these options:
+
+- Set `GOOGLE_APPLICATION_CREDENTIALS` to a Firebase service-account JSON file path.
+- Or run `gcloud auth application-default login` for an account with Firebase project access.
+
+PowerShell example:
+
+```powershell
+$env:FIREBASE_PROJECT_ID="school-management-f12e8"
+$env:SUPER_ADMIN_EMAIL="ismailabdulrauf639@gmail.com"
+$env:SUPER_ADMIN_PASSWORD="StrongPassword123!"
+$env:SUPER_ADMIN_NAME="Ismail Abdulrauf"
+npm run firebase:create-super-admin
 ```
 
-```json
-{
-  "uid": "authUid",
-  "email": "owner@example.com",
-  "role": "super_admin",
-  "status": "active",
-  "createdAt": "server timestamp"
-}
+Then sign in with `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD`. The Super Admin can approve pending schools from `/super-admin/schools`.
+
+Manual fallback: create an Auth user in Firebase Console, then create `globalUsers/{authUid}` with `role: "super_admin"` and `status: "active"`.
+
+## Real Firebase Runbook
+
+1. Confirm `.env` contains the real project values and:
+
+```env
+VITE_USE_FIREBASE_EMULATORS=false
+VITE_BYPASS_AUTH=false
 ```
 
-The Super Admin can then log in and approve pending schools.
+2. In Firebase Console, enable Authentication > Email/Password.
+3. Create the default Cloud Firestore database.
+4. Deploy rules:
+
+```bash
+npm run firebase:deploy-rules
+```
+
+5. Create the Super Admin:
+
+```bash
+$env:SUPER_ADMIN_PASSWORD="StrongPassword123!"
+$env:SUPER_ADMIN_NAME="Ismail Abdulrauf"
+npm run firebase:create-super-admin
+```
+
+6. Run the app against real Firebase:
+
+```bash
+npm run dev:cloud
+```
 
 ## Implemented Scope
 
@@ -134,13 +168,13 @@ npm run build
 3. Deploy Firestore and Storage rules:
 
 ```bash
-firebase deploy --only firestore:rules,storage
+npm run firebase:deploy-rules
 ```
 
 4. Deploy hosting:
 
 ```bash
-firebase deploy --only hosting
+npm run firebase:deploy-hosting
 ```
 
 ## Verification
