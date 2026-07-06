@@ -156,7 +156,76 @@ npm run dev:cloud
 - Phase 7: notifications, settings/branding, audit logs, analytics
 - Phase 8: security rules, tests, production build, deployment config
 
-## Deployment
+## Deployment Split: Cloudflare Frontend + Firebase Backend
+
+Use Cloudflare Pages for the Vue/Ionic frontend and Firebase for Auth, Firestore, Storage, and rules.
+
+### Firebase Backend
+
+1. Confirm the Firebase Console project has:
+
+- Authentication > Email/Password enabled
+- Cloud Firestore default database created
+- Firebase Storage enabled
+- `ismailabdulrauf639@gmail.com` added with project access
+
+2. Deploy backend rules:
+
+```bash
+npm run deploy:backend
+```
+
+3. Create the first Super Admin:
+
+```powershell
+$env:SUPER_ADMIN_PASSWORD="your-password-here"
+$env:SUPER_ADMIN_NAME="Ismail Abdulrauf"
+npm run firebase:create-super-admin
+```
+
+Do not commit or paste the Super Admin password.
+
+### Cloudflare Pages Frontend
+
+Build command:
+
+```bash
+npm run build
+```
+
+Build output directory:
+
+```txt
+dist
+```
+
+The project includes `public/_redirects` so Cloudflare serves `index.html` for Vue routes such as `/admin/dashboard`.
+
+Set these Cloudflare Pages environment variables before building from Git:
+
+```env
+VITE_FIREBASE_API_KEY=AIzaSyDz3Oy8eDF8OyaySN1gNaiIPXwls1io0ho
+VITE_FIREBASE_AUTH_DOMAIN=school-management-f12e8.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=school-management-f12e8
+VITE_FIREBASE_STORAGE_BUCKET=school-management-f12e8.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=411781019293
+VITE_FIREBASE_APP_ID=1:411781019293:web:c82507b2d5f63d6ad80674
+VITE_FIREBASE_MEASUREMENT_ID=G-166L4P61H1
+VITE_USE_FIREBASE_EMULATORS=false
+VITE_BYPASS_AUTH=false
+```
+
+Direct deploy from this machine:
+
+```bash
+npm run deploy:frontend
+```
+
+If using Cloudflare Git integration, connect this GitHub repo, set the same build command and output directory, then add the environment variables above in the Cloudflare Pages project settings.
+
+## Firebase Hosting Alternative
+
+Firebase Hosting is optional now. Use it only if you do not want Cloudflare Pages.
 
 1. Confirm `.env` contains the production Firebase project values.
 2. Build the app:
