@@ -4,5 +4,6 @@ dist/
 .env.*.local
 .firebase/
 .firebase-emulator-data/
+.wrangler-cli/
 *.log
 tsconfig.tsbuildinfo
